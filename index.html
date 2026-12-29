@@ -92,6 +92,7 @@
 <input type="hidden" name="from_name" value="HeartBrush website">
 <input type="checkbox" name="botcheck" class="hidden" style="display:none">
 <input type="hidden" id="contact-subject" name="subject" value="New message from the HeartBrush website">
+<input type="hidden" id="contact-tag" name="tag" value="general-contact">
   <label>Name<input name="name" required placeholder="Your name"></label>
 <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
 <label>How can we help?<textarea id="contact-message" name="message" rows="4" required placeholder="Tell us a little more"></textarea></label>
@@ -105,8 +106,8 @@ var map={
 'request-kits':['Requesting HeartBrush art kits','Hello Lipi, we would like to request free HeartBrush art kits. Here are a few details:\n\n'],
 'volunteer':['Joining the HeartBrush Care Artist team','Hello Lipi, I am a student interested in joining the HeartBrush Care Artist team. Here is a little about me:\n\n']};
 var box=document.getElementById('contact-message');
-var subject=document.getElementById('contact-subject');
+var subject=document.getElementById('contact-subject');var tag=document.getElementById('contact-tag');
 var t=new URLSearchParams(location.search).get('topic');
-if(t&&map[t]){subject.value=map[t][0]+' (HeartBrush website)';box.value=map[t][1];box.focus();box.setSelectionRange(box.value.length,box.value.length);}
+var tags={'host-session':'partner-host-session','request-kits':'partner-request-kits','volunteer':'volunteer-care-artist'};if(t&&map[t]){tag.value=tags[t];subject.value=map[t][0]+' (HeartBrush website)';box.value=map[t][1];box.focus();box.setSelectionRange(box.value.length,box.value.length);}
 })();
 </script></body></html>
