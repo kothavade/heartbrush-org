@@ -92,3 +92,46 @@ h3{line-height:1.25;margin-bottom:10px}
 .eyebrow{margin-bottom:16px}
 .lead{line-height:1.6}
 .stats div{line-height:1.5}.stats strong{margin-bottom:8px;display:block}
+
+footer a{color:#c95b72;font-weight:700;text-decoration:none}
+/* Mobile friendly pass Dec 29, 2026. Append to styles.css. */
+@media (max-width: 600px) {
+  html, body { overflow-x: hidden; }
+  img { max-width: 100%; }
+  .wrap { padding: 0 20px; }
+  header { padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
+  header img { height: 40px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  nav a { margin-left: 0; font-size: 11px; letter-spacing: .12em; padding: 8px 2px; }
+  nav a.cta { padding: 10px 16px; }
+  h1 { font-size: clamp(40px, 12vw, 52px); }
+  h2 { font-size: clamp(30px, 9vw, 38px); }
+  h3 { font-size: 22px; }
+  .lead { font-size: 18px; }
+  section { padding: 36px 0; }
+  .hero-modern { padding: 40px 20px 48px; }
+  .hero-modern .inner { gap: 32px; }
+  .pill-label { font-size: 11px; letter-spacing: .12em; padding: 7px 14px; }
+  .btn { display: block; text-align: center; margin: 0 0 12px; padding: 15px 24px; }
+  .polaroids { min-height: 470px !important; }
+  .card { width: min(78vw, 300px); }
+  .card img { height: auto !important; max-height: 300px; }
+  .grid3, .gallery-grid, .steps { grid-template-columns: 1fr; gap: 16px; }
+  .note, .step, .polaroid { width: 100%; }
+  .note p, .step p, .polaroid p { max-width: none; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stats div { padding: 22px 12px; }
+  .stats strong { font-size: 38px; }
+  .note { padding: 26px 22px; }
+  .step { min-height: 0; padding: 26px 22px; }
+  .polaroid img { height: 220px; }
+  .split { gap: 32px; }
+  .split img { border-width: 10px; }
+  .action { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 22px; padding: 16px 4px; }
+  .mural { padding: 24px 16px; border-radius: 24px; }
+  .mural .float-card { padding: 26px 22px; }
+  .donate { padding: 32px 22px; border-radius: 24px; }
+  .amounts a { padding: 12px 20px; margin: 6px 6px 6px 0; }
+  form input, form textarea { font-size: 16px; }
+  footer { padding: 32px 20px; }
+}
