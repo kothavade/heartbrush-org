@@ -1,0 +1,27 @@
+name: Sync with upstream
+
+# Merges lipi-kothavade/HeartBrush into this fork. Cloudflare deploys every
+# push to main, so upstream changes go live on their own. A merge conflict
+# fails the run and leaves main untouched.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/sync-upstream.yml]
+
+permissions:
+  contents: write
+
+concurrency: sync-upstream
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Merge upstream main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/merge-upstream" -f branch=main
